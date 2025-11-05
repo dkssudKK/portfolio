@@ -20,7 +20,7 @@ git push -u origin master
    - Save 클릭
 
 3. **접속**
-   - 무료 서브도메인: `https://dkssudKK.github.io/portfolio-main-repostory/`
+   - 무료 서브도메인: `https://dkssudKK.github.io/portfolio/`
    - 또는 사용자 정의 도메인 연결 가능
 
 ## 주요 파일
