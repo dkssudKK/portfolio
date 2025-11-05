@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>팀 - VoiceTwoo Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-black text-white">
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 flex justify-between items-center p-6 relative z-50 transition-all duration-300 bg-transparent" id="header">
+        <a href="index.html" class="text-sm font-medium tracking-wider hover:text-white/80 transition-colors">voicetwoo</a>
+        <button class="menu-button text-sm font-medium tracking-wider hover:text-white/80 transition-colors">메뉴</button>
+    </header>
+
+    <!-- Full Screen Menu Overlay -->
+    <div class="menu-overlay fixed inset-0 bg-black z-40 hidden items-center justify-center" style="display: none;">
+        <nav class="text-center">
+            <ul class="space-y-8">
+                <li><a href="index.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">홈</a></li>
+                <li><a href="team.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">팀</a></li>
+                <li><a href="careers.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">채용</a></li>
+                <li><a href="resources.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">리소스</a></li>
+            </ul>
+            <div class="mt-16 pt-8 border-t border-white/20">
+                <div class="space-y-4 text-white/60">
+                    <p class="text-sm">문의하기</p>
+                    <p class="text-lg">hello@voicetwoo.agency</p>
+                    <p class="text-lg">+1 (555) 123-4567</p>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="px-6 py-20 mt-20">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-light leading-tight mb-8">
+                마법 뒤에 숨은<br>마인드를 만나보세요
+            </h1>
+            <p class="text-white/70 text-lg max-w-2xl leading-relaxed">
+                우리 팀은 전략적 사고, 창의적 우수성, 기술적 전문성을 결합하여 단순히 주목을 끄는 것이 아니라 실질적인 비즈니스 결과를 이끄는 캠페인을 제공합니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Team Grid -->
+    <section class="px-6 pb-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Team Member 1 -->
+                <div class="group">
+                    <div class="aspect-square relative overflow-hidden mb-6">
+                        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="사라 첸" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-xl font-medium mb-1">사라 첸</h3>
+                            <p class="text-white/60 text-sm">크리에이티브 디렉터</p>
+                        </div>
+                        <p class="text-white/80 text-sm leading-relaxed">광고 분야에서 12년의 경력을 가진 사라는 칸 라이언즈와 D&AD 어워드를 수상한 캠페인으로 우리의 크리에이티브 비전을 이끌고 있습니다.</p>
+                        <div>
+                            <p class="text-white/60 text-xs mb-2">전문 분야</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">브랜드 전략</span>
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">크리에이티브 디렉션</span>
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">캠페인 개발</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="group">
+                    <div class="aspect-square relative overflow-hidden mb-6">
+                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600" alt="마커스 로드리게스" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-xl font-medium mb-1">마커스 로드리게스</h3>
+                            <p class="text-white/60 text-sm">전략 디렉터</p>
+                        </div>
+                        <p class="text-white/80 text-sm leading-relaxed">마커스는 모든 캠페인에 깊이 있는 분석적 사고를 가져옵니다. 전 맥킨지 컨설턴트에서 광고 전략가로 전환한 그는 모든 크리에이티브 결정이 확실한 인사이트로 뒷받침되도록 보장합니다.</p>
+                        <div>
+                            <p class="text-white/60 text-xs mb-2">전문 분야</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">시장 조사</span>
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">소비자 인사이트</span>
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">브랜드 포지셔닝</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="group">
+                    <div class="aspect-square relative overflow-hidden mb-6">
+                        <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=600" alt="엠마 톰슨" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-xl font-medium mb-1">엠마 톰슨</h3>
+                            <p class="text-white/60 text-sm">디지털 디렉터</p>
+                        </div>
+                        <p class="text-white/80 text-sm leading-relaxed">엠마는 우리의 디지털 혁신 이니셔티브를 이끌고 있습니다. 그녀는 신기술 전문가이며 8년 이상 브랜드가 진화하는 디지털 환경을 탐색하도록 도왔습니다.</p>
+                        <div>
+                            <p class="text-white/60 text-xs mb-2">전문 분야</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">디지털 전략</span>
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">소셜 미디어</span>
+                                <span class="text-xs border border-white/20 px-2 py-1 text-white/70">퍼포먼스 마케팅</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 relative overflow-hidden">
+        <div class="absolute inset-0 w-full h-full z-0" style="background: radial-gradient(200% 100% at 50% 0%, #2a2a2a 0%, #000000 100%); opacity: 0.8;"></div>
+        <div class="max-w-6xl mx-auto px-6 py-16 relative z-20">
+            <div class="text-center mb-16 pb-16 border-b border-white/10">
+                <h3 class="text-3xl md:text-4xl font-light mb-4">함께 일하고 싶으신가요?</h3>
+                <p class="text-white/70 text-lg mb-8 max-w-2xl mx-auto">새로운 기회를 찾고 있습니다. 언제든지 연락 주세요!</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="mailto:your.email@example.com" class="px-6 py-3 bg-white text-black rounded-lg hover:bg-white/90 transition-colors font-medium">이메일 보내기</a>
+                    <a href="/resume.pdf" target="_blank" class="px-6 py-3 border border-white/20 rounded-lg hover:border-white/40 transition-colors font-medium" rel="noreferrer">이력서 다운로드</a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/60 text-xs">© 2025 Portfolio. 모든 권리 보유.</p>
+                <p class="text-white/50 text-xs">채용 담당자님, 연락 주시면 감사하겠습니다!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>
+

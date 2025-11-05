@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>채용 - VoiceTwoo Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        let selectedJob = null;
+
+        function toggleJob(index) {
+            if (selectedJob === index) {
+                selectedJob = null;
+            } else {
+                selectedJob = index;
+            }
+            updateJobDisplay();
+        }
+
+        function updateJobDisplay() {
+            const jobDetails = document.querySelectorAll('.job-details');
+            const jobButtons = document.querySelectorAll('.job-toggle');
+            
+            jobDetails.forEach((detail, index) => {
+                detail.style.display = selectedJob === index ? 'block' : 'none';
+            });
+
+            jobButtons.forEach((btn, index) => {
+                const icon = btn.querySelector('.job-icon');
+                if (icon) {
+                    icon.textContent = selectedJob === index ? '−' : '+';
+                }
+            });
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-black text-white">
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 flex justify-between items-center p-6 relative z-50 transition-all duration-300 bg-transparent" id="header">
+        <a href="index.html" class="text-sm font-medium tracking-wider hover:text-white/80 transition-colors">voicetwoo</a>
+        <button class="menu-button text-sm font-medium tracking-wider hover:text-white/80 transition-colors">메뉴</button>
+    </header>
+
+    <!-- Full Screen Menu Overlay -->
+    <div class="menu-overlay fixed inset-0 bg-black z-40 hidden items-center justify-center" style="display: none;">
+        <nav class="text-center">
+            <ul class="space-y-8">
+                <li><a href="index.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">홈</a></li>
+                <li><a href="team.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">팀</a></li>
+                <li><a href="careers.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">채용</a></li>
+                <li><a href="resources.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">리소스</a></li>
+            </ul>
+            <div class="mt-16 pt-8 border-t border-white/20">
+                <div class="space-y-4 text-white/60">
+                    <p class="text-sm">문의하기</p>
+                    <p class="text-lg">hello@voicetwoo.agency</p>
+                    <p class="text-lg">+1 (555) 123-4567</p>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="px-6 py-20 mt-20">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-light leading-tight mb-8">
+                대담한 작업으로<br>커리어를 쌓으세요
+            </h1>
+            <p class="text-white/70 text-lg max-w-2xl leading-relaxed">
+                사람들이 기억하는 캠페인을 만드는 팀에 합류하세요. 우리는 업계에 흔적을 남기고 싶어하는 재능 있는 개인을 찾고 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section class="px-6 py-20 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-light mb-8">왜 voicetwoo인가?</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-lg font-medium mb-2">창의적 자유</h3>
+                            <p class="text-white/70 text-sm leading-relaxed">
+                                업계 선도 브랜드를 위한 획기적인 캠페인에서 작업하세요. 우리는 대담한 아이디어를 탐구하고 창의적 경계를 넓힐 자유를 제공합니다.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium mb-2">성장 기회</h3>
+                            <p class="text-white/70 text-sm leading-relaxed">
+                                업계 리더의 멘토링, 전문 개발 예산, 주요 프로젝트를 이끌 기회로 커리어를 발전시키세요.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium mb-2">워라밸</h3>
+                            <p class="text-white/70 text-sm leading-relaxed">
+                                우리는 훌륭한 작업이 잘 쉰 마음에서 나온다고 믿습니다. 유연한 일정, 원격 근무 옵션, 넉넉한 PTO 정책을 즐기세요.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="aspect-video relative overflow-hidden rounded-lg">
+                    <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800" alt="함께 일하는 팀" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="px-6 py-20 border-t border-white/10">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-light mb-12 text-center">복리후생 및 혜택</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">경쟁력 있는 급여 및 성과 보너스</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">종합 건강, 치과 및 시력 보험</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">회사 매칭이 있는 401(k)</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">유연한 PTO 및 안식년 기회</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">전문 개발 예산</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">원격 근무 유연성</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">웰니스 프로그램 및 체육관 멤버십</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-2 h-2 bg-white rounded-full flex-shrink-0"></div>
+                    <p class="text-white/80">맨해튼의 크리에이티브 워크스페이스</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Listings -->
+    <section class="px-6 py-20 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-light mb-12">채용 공고</h2>
+            <div class="space-y-4">
+                <!-- Job 1 -->
+                <div class="border border-white/20 overflow-hidden rounded-lg">
+                    <button onclick="toggleJob(0)" class="job-toggle w-full p-6 text-left hover:bg-white/5 transition-colors">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-medium mb-2">시니어 아트 디렉터</h3>
+                                <div class="flex flex-wrap gap-4 text-sm text-white/60">
+                                    <span>크리에이티브</span>
+                                    <span>뉴욕, NY</span>
+                                    <span>정규직</span>
+                                </div>
+                            </div>
+                            <div class="job-icon text-white/40">+</div>
+                        </div>
+                    </button>
+                    <div class="job-details px-6 pb-6 border-t border-white/10" style="display: none;">
+                        <div class="pt-6 space-y-6">
+                            <p class="text-white/80 leading-relaxed">주요 브랜드 캠페인의 시각적 스토리텔링을 이끕니다. 비즈니스 결과를 이끄는 획기적인 시각적 컨셉을 개발하기 위해 크리에이티브 팀과 협력합니다.</p>
+                            <div>
+                                <h4 class="text-lg font-medium mb-3">요구 사항</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">광고 또는 브랜드 디자인 분야 5년 이상 경력</span>
+                                    </li>
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">수상 경력이 있는 크리에이티브 작업을 보여주는 포트폴리오</span>
+                                    </li>
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">Adobe Creative Suite 능숙</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button class="border border-white/40 px-6 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">지원하기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="border border-white/20 overflow-hidden rounded-lg">
+                    <button onclick="toggleJob(1)" class="job-toggle w-full p-6 text-left hover:bg-white/5 transition-colors">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-medium mb-2">전략 기획자</h3>
+                                <div class="flex flex-wrap gap-4 text-sm text-white/60">
+                                    <span>전략</span>
+                                    <span>뉴욕, NY</span>
+                                    <span>정규직</span>
+                                </div>
+                            </div>
+                            <div class="job-icon text-white/40">+</div>
+                        </div>
+                    </button>
+                    <div class="job-details px-6 pb-6 border-t border-white/10" style="display: none;">
+                        <div class="pt-6 space-y-6">
+                            <p class="text-white/80 leading-relaxed">가장 중요한 캠페인 뒤의 전략적 사고를 주도합니다. 소비자 인사이트를 발견하고 창의적 우수성을 알리는 전략적 프레임워크를 개발합니다.</p>
+                            <div>
+                                <h4 class="text-lg font-medium mb-3">요구 사항</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">전략 기획 또는 컨설팅 분야 3년 이상 경력</span>
+                                    </li>
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">강력한 분석 및 연구 능력</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button class="border border-white/40 px-6 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">지원하기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="border border-white/20 overflow-hidden rounded-lg">
+                    <button onclick="toggleJob(2)" class="job-toggle w-full p-6 text-left hover:bg-white/5 transition-colors">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-medium mb-2">디지털 마케팅 매니저</h3>
+                                <div class="flex flex-wrap gap-4 text-sm text-white/60">
+                                    <span>디지털</span>
+                                    <span>뉴욕, NY / 원격</span>
+                                    <span>정규직</span>
+                                </div>
+                            </div>
+                            <div class="job-icon text-white/40">+</div>
+                        </div>
+                    </button>
+                    <div class="job-details px-6 pb-6 border-t border-white/10" style="display: none;">
+                        <div class="pt-6 space-y-6">
+                            <p class="text-white/80 leading-relaxed">모든 플랫폼에서 디지털 캠페인 실행을 주도합니다. 고객 포트폴리오를 위한 유료 미디어, 소셜 캠페인 및 성과 최적화를 관리합니다.</p>
+                            <div>
+                                <h4 class="text-lg font-medium mb-3">요구 사항</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">디지털 마케팅 또는 미디어 분야 4년 이상 경력</span>
+                                    </li>
+                                    <li class="flex items-start space-x-3">
+                                        <div class="w-1.5 h-1.5 bg-white/60 rounded-full mt-2 flex-shrink-0"></div>
+                                        <span class="text-white/70 text-sm">Google Ads, Facebook Ads 및 프로그래매틱 플랫폼 경험</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button class="border border-white/40 px-6 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">지원하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Process -->
+    <section class="px-6 py-20 border-t border-white/10">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-light mb-12 text-center">지원 프로세스</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-12 h-12 border border-white/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-sm">01</span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">지원</h3>
+                    <p class="text-white/70 text-sm">지원 포털을 통해 이력서와 포트폴리오를 제출하세요</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 border border-white/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-sm">02</span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">검토</h3>
+                    <p class="text-white/70 text-sm">우리 팀이 관련 경험에 대한 지원서와 포트폴리오를 검토합니다</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 border border-white/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-sm">03</span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">인터뷰</h3>
+                    <p class="text-white/70 text-sm">우리 팀과 만나 경험과 크리에이티브 접근 방식에 대해 논의합니다</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 border border-white/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-sm">04</span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">환영</h3>
+                    <p class="text-white/70 text-sm">우리 팀에 합류하고 영향력을 만드는 작업을 시작하세요</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 relative overflow-hidden">
+        <div class="absolute inset-0 w-full h-full z-0" style="background: radial-gradient(200% 100% at 50% 0%, #2a2a2a 0%, #000000 100%); opacity: 0.8;"></div>
+        <div class="max-w-6xl mx-auto px-6 py-16 relative z-20">
+            <div class="text-center mb-16 pb-16 border-b border-white/10">
+                <h3 class="text-3xl md:text-4xl font-light mb-4">함께 일하고 싶으신가요?</h3>
+                <p class="text-white/70 text-lg mb-8 max-w-2xl mx-auto">새로운 기회를 찾고 있습니다. 언제든지 연락 주세요!</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="mailto:your.email@example.com" class="px-6 py-3 bg-white text-black rounded-lg hover:bg-white/90 transition-colors font-medium">이메일 보내기</a>
+                    <a href="/resume.pdf" target="_blank" class="px-6 py-3 border border-white/20 rounded-lg hover:border-white/40 transition-colors font-medium" rel="noreferrer">이력서 다운로드</a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/60 text-xs">© 2025 Portfolio. 모든 권리 보유.</p>
+                <p class="text-white/50 text-xs">채용 담당자님, 연락 주시면 감사하겠습니다!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>
+

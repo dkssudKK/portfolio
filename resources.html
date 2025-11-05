@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리소스 - VoiceTwoo Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        let selectedCategory = 'all';
+
+        function filterResources(category) {
+            selectedCategory = category;
+            const resources = document.querySelectorAll('.resource-item');
+            
+            resources.forEach(resource => {
+                const resourceCategory = resource.getAttribute('data-category');
+                if (category === 'all' || resourceCategory === category) {
+                    resource.style.display = 'block';
+                } else {
+                    resource.style.display = 'none';
+                }
+            });
+
+            // Update button states
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.getAttribute('data-category') === category) {
+                    btn.classList.add('border-white', 'bg-white', 'text-black');
+                    btn.classList.remove('border-white/40');
+                } else {
+                    btn.classList.remove('border-white', 'bg-white', 'text-black');
+                    btn.classList.add('border-white/40');
+                }
+            });
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-black text-white">
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 flex justify-between items-center p-6 relative z-50 transition-all duration-300 bg-transparent" id="header">
+        <a href="index.html" class="text-sm font-medium tracking-wider hover:text-white/80 transition-colors">voicetwoo</a>
+        <button class="menu-button text-sm font-medium tracking-wider hover:text-white/80 transition-colors">메뉴</button>
+    </header>
+
+    <!-- Full Screen Menu Overlay -->
+    <div class="menu-overlay fixed inset-0 bg-black z-40 hidden items-center justify-center" style="display: none;">
+        <nav class="text-center">
+            <ul class="space-y-8">
+                <li><a href="index.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">홈</a></li>
+                <li><a href="team.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">팀</a></li>
+                <li><a href="careers.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">채용</a></li>
+                <li><a href="resources.html" class="menu-link text-4xl md:text-6xl font-light hover:text-white/70 transition-colors block">리소스</a></li>
+            </ul>
+            <div class="mt-16 pt-8 border-t border-white/20">
+                <div class="space-y-4 text-white/60">
+                    <p class="text-sm">문의하기</p>
+                    <p class="text-lg">hello@voicetwoo.agency</p>
+                    <p class="text-lg">+1 (555) 123-4567</p>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="px-6 py-20 mt-20">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-light leading-tight mb-8">
+                Tools & Resources<br>for Bold Brands
+            </h1>
+            <p class="text-white/70 text-lg max-w-2xl leading-relaxed">
+                Access our collection of strategic frameworks, creative templates, and industry insights to elevate your brand and campaigns.
+            </p>
+        </div>
+    </section>
+
+    <!-- Resource Categories -->
+    <section class="px-6 py-12 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-wrap gap-4 mb-12">
+                <button onclick="filterResources('all')" data-category="all" class="category-btn px-6 py-2 border border-white bg-white text-black rounded-lg transition-colors">
+                    All Resources
+                </button>
+                <button onclick="filterResources('strategy')" data-category="strategy" class="category-btn px-6 py-2 border border-white/40 rounded-lg hover:border-white/60 transition-colors">
+                    Strategy
+                </button>
+                <button onclick="filterResources('creative')" data-category="creative" class="category-btn px-6 py-2 border border-white/40 rounded-lg hover:border-white/60 transition-colors">
+                    Creative
+                </button>
+                <button onclick="filterResources('digital')" data-category="digital" class="category-btn px-6 py-2 border border-white/40 rounded-lg hover:border-white/60 transition-colors">
+                    Digital
+                </button>
+                <button onclick="filterResources('analytics')" data-category="analytics" class="category-btn px-6 py-2 border border-white/40 rounded-lg hover:border-white/60 transition-colors">
+                    Analytics
+                </button>
+            </div>
+
+            <!-- Resource Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Resource 1 -->
+                <div class="resource-item border border-white/20 overflow-hidden rounded-lg group hover:border-white/40 transition-colors" data-category="strategy">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Brand Strategy Playbook" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs text-white/60 uppercase tracking-wider">PDF Guide</span>
+                            <span class="text-xs text-white/60">45 pages</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-3">Brand Strategy Playbook</h3>
+                        <p class="text-white/70 text-sm leading-relaxed mb-6">A comprehensive guide to developing winning brand strategies that drive business growth.</p>
+                        <button class="w-full border border-white/40 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">Download Free</button>
+                    </div>
+                </div>
+
+                <!-- Resource 2 -->
+                <div class="resource-item border border-white/20 overflow-hidden rounded-lg group hover:border-white/40 transition-colors" data-category="creative">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Creative Brief Template" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs text-white/60 uppercase tracking-wider">Template</span>
+                            <span class="text-xs text-white/60">8 pages</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-3">Creative Brief Template</h3>
+                        <p class="text-white/70 text-sm leading-relaxed mb-6">Our proven template for writing creative briefs that inspire breakthrough work.</p>
+                        <button class="w-full border border-white/40 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">Download Free</button>
+                    </div>
+                </div>
+
+                <!-- Resource 3 -->
+                <div class="resource-item border border-white/20 overflow-hidden rounded-lg group hover:border-white/40 transition-colors" data-category="digital">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Digital Marketing ROI Calculator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs text-white/60 uppercase tracking-wider">Excel Tool</span>
+                            <span class="text-xs text-white/60">Interactive</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-3">Digital Marketing ROI Calculator</h3>
+                        <p class="text-white/70 text-sm leading-relaxed mb-6">Calculate and optimize your digital marketing return on investment across all channels.</p>
+                        <button class="w-full border border-white/40 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">Download Free</button>
+                    </div>
+                </div>
+
+                <!-- Resource 4 -->
+                <div class="resource-item border border-white/20 overflow-hidden rounded-lg group hover:border-white/40 transition-colors" data-category="analytics">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Campaign Performance Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs text-white/60 uppercase tracking-wider">Dashboard</span>
+                            <span class="text-xs text-white/60">Interactive</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-3">Campaign Performance Dashboard</h3>
+                        <p class="text-white/70 text-sm leading-relaxed mb-6">Track key metrics and KPIs with our comprehensive campaign performance template.</p>
+                        <button class="w-full border border-white/40 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">Download Free</button>
+                    </div>
+                </div>
+
+                <!-- Resource 5 -->
+                <div class="resource-item border border-white/20 overflow-hidden rounded-lg group hover:border-white/40 transition-colors" data-category="creative">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Brand Voice & Tone Guide" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs text-white/60 uppercase tracking-wider">PDF Guide</span>
+                            <span class="text-xs text-white/60">32 pages</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-3">Brand Voice & Tone Guide</h3>
+                        <p class="text-white/70 text-sm leading-relaxed mb-6">Develop a consistent brand voice that resonates with your target audience.</p>
+                        <button class="w-full border border-white/40 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">Download Free</button>
+                    </div>
+                </div>
+
+                <!-- Resource 6 -->
+                <div class="resource-item border border-white/20 overflow-hidden rounded-lg group hover:border-white/40 transition-colors" data-category="digital">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Social Media Content Calendar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs text-white/60 uppercase tracking-wider">Template</span>
+                            <span class="text-xs text-white/60">12 months</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-3">Social Media Content Calendar</h3>
+                        <p class="text-white/70 text-sm leading-relaxed mb-6">Plan and organize your social media content with our strategic calendar template.</p>
+                        <button class="w-full border border-white/40 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">Download Free</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Insights -->
+    <section class="px-6 py-20 border-t border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-light mb-12">Industry Insights</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="aspect-video relative overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=400" alt="The Future of Brand Storytelling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-xs text-white/60">8 min read</span>
+                        <h3 class="text-lg font-medium group-hover:text-white/80 transition-colors">The Future of Brand Storytelling</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">How emerging technologies are reshaping the way brands connect with audiences.</p>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="aspect-video relative overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.pexels.com/photos/3184317/pexels-photo-3184317.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Data-Driven Creative: Finding the Balance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-xs text-white/60">6 min read</span>
+                        <h3 class="text-lg font-medium group-hover:text-white/80 transition-colors">Data-Driven Creative: Finding the Balance</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">Leveraging analytics to inform creative decisions without stifling innovation.</p>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="aspect-video relative overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Building Authentic Brand Communities" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-xs text-white/60">10 min read</span>
+                        <h3 class="text-lg font-medium group-hover:text-white/80 transition-colors">Building Authentic Brand Communities</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">Strategies for creating genuine connections between brands and their audiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="px-6 py-20 border-t border-white/10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-light mb-8">Stay Updated</h2>
+            <p class="text-white/70 text-lg mb-8">
+                Get the latest resources, insights, and industry trends delivered to your inbox monthly.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 bg-transparent border border-white/40 px-4 py-3 rounded-lg focus:border-white focus:outline-none">
+                <button class="border border-white/40 px-6 py-3 rounded-lg hover:bg-white hover:text-black transition-colors whitespace-nowrap">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 relative overflow-hidden">
+        <div class="absolute inset-0 w-full h-full z-0" style="background: radial-gradient(200% 100% at 50% 0%, #2a2a2a 0%, #000000 100%); opacity: 0.8;"></div>
+        <div class="max-w-6xl mx-auto px-6 py-16 relative z-20">
+            <div class="text-center mb-16 pb-16 border-b border-white/10">
+                <h3 class="text-3xl md:text-4xl font-light mb-4">함께 일하고 싶으신가요?</h3>
+                <p class="text-white/70 text-lg mb-8 max-w-2xl mx-auto">새로운 기회를 찾고 있습니다. 언제든지 연락 주세요!</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="mailto:your.email@example.com" class="px-6 py-3 bg-white text-black rounded-lg hover:bg-white/90 transition-colors font-medium">이메일 보내기</a>
+                    <a href="/resume.pdf" target="_blank" class="px-6 py-3 border border-white/20 rounded-lg hover:border-white/40 transition-colors font-medium" rel="noreferrer">이력서 다운로드</a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/60 text-xs">© 2025 Portfolio. 모든 권리 보유.</p>
+                <p class="text-white/50 text-xs">채용 담당자님, 연락 주시면 감사하겠습니다!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>
+
